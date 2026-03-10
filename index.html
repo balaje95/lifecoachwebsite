@@ -695,7 +695,19 @@ footer{background:var(--navy);padding:4rem 0 2rem;border-top:1px solid rgba(192,
             <div class="admin-field"><div class="admin-label">Hero Headline (main line)</div><input class="admin-input" id="af-heroTitle" placeholder="Helping Sales Teams, Businesses &"></div>
             <div class="admin-field"><div class="admin-label">Hero Italic Line (gold italic)</div><input class="admin-input" id="af-heroItalic" placeholder="Achieve Peak Performance"></div>
             <div class="admin-field"><div class="admin-label">Hero Subtitle</div><textarea class="admin-textarea" id="af-heroSub" rows="2"></textarea></div>
-            <div class="admin-field"><div class="admin-label">Photo URL (hero card — paste image link or leave blank for initials)</div><input class="admin-input" id="af-heroPhoto" placeholder="https://..."></div>
+            <div class="admin-field full"><div class="admin-label">Hero Card Photo</div>
+              <div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap;margin-top:.35rem">
+                <div id="hero-photo-preview" style="width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.08);border:2px solid rgba(192,136,58,.3);overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1.6rem">👤</div>
+                <div style="flex:1;display:flex;flex-direction:column;gap:.6rem">
+                  <label style="display:inline-flex;align-items:center;gap:.5rem;background:var(--gold);color:#fff;font-size:.8rem;font-weight:600;padding:.55rem 1.1rem;border-radius:8px;cursor:pointer;width:fit-content">
+                    📁 Choose Photo from Device
+                    <input type="file" accept="image/*" style="display:none" onchange="handlePhotoUpload(this,'hero')">
+                  </label>
+                  <input class="admin-input" id="af-heroPhoto" placeholder="Or paste a direct image URL (https://i.ibb.co/...)" oninput="previewPhotoUrl(this.value,'hero')">
+                  <div id="hero-photo-status" style="font-size:.72rem;color:rgba(255,255,255,.35)">No photo selected — initials will show</div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
         <div class="admin-card">
@@ -719,7 +731,19 @@ footer{background:var(--navy);padding:4rem 0 2rem;border-top:1px solid rgba(192,
         <div class="admin-card">
           <div class="admin-card-title">Profile</div>
           <div class="admin-form-grid cols-1">
-            <div class="admin-field"><div class="admin-label">About Page Photo URL</div><input class="admin-input" id="af-aboutPhoto" placeholder="https://... (leave blank for initials placeholder)"></div>
+            <div class="admin-field"><div class="admin-label">About Page Photo</div>
+              <div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap;margin-top:.35rem">
+                <div id="about-photo-preview" style="width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.08);border:2px solid rgba(192,136,58,.3);overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1.6rem">👤</div>
+                <div style="flex:1;display:flex;flex-direction:column;gap:.6rem">
+                  <label style="display:inline-flex;align-items:center;gap:.5rem;background:var(--gold);color:#fff;font-size:.8rem;font-weight:600;padding:.55rem 1.1rem;border-radius:8px;cursor:pointer;width:fit-content">
+                    📁 Choose Photo from Device
+                    <input type="file" accept="image/*" style="display:none" onchange="handlePhotoUpload(this,'about')">
+                  </label>
+                  <input class="admin-input" id="af-aboutPhoto" placeholder="Or paste a direct image URL (https://i.ibb.co/...)" oninput="previewPhotoUrl(this.value,'about')">
+                  <div id="about-photo-status" style="font-size:.72rem;color:rgba(255,255,255,.35)">No photo selected — initials will show</div>
+                </div>
+              </div>
+            </div>
             <div class="admin-field"><div class="admin-label">Story Introduction (first paragraph)</div><textarea class="admin-textarea" id="af-aboutBio" rows="3"></textarea></div>
             <div class="admin-field"><div class="admin-label">Philosophy Quote</div><textarea class="admin-textarea" id="af-philosophy" rows="3"></textarea></div>
           </div>
@@ -1653,6 +1677,8 @@ function populateAdminForms(){
   }
   // FAQ
   renderFaqList();
+  // Photos
+  populatePhotoPreviewsInAdmin();
   // SEO
   setVal('af-seoTitle',SC.seo.title);setVal('af-seoDesc',SC.seo.description);
   setVal('af-seoKeys',SC.seo.keywords);setVal('af-ogImage',SC.seo.ogImage);
@@ -1678,10 +1704,16 @@ function applyAllAndClose(){
   var h=SC.home;
   h.heroPill=getVal('af-heroPill')||h.heroPill; h.heroTitle=getVal('af-heroTitle')||h.heroTitle;
   h.heroItalic=getVal('af-heroItalic')||h.heroItalic; h.heroSub=getVal('af-heroSub')||h.heroSub;
-  h.heroPhoto=getVal('af-heroPhoto');
+  // Only overwrite heroPhoto if field has a value (don't clear an uploaded base64 photo)
+  var newHeroPhoto = getVal('af-heroPhoto');
+  if (newHeroPhoto) h.heroPhoto = newHeroPhoto;
+  else if (!h.heroPhoto) h.heroPhoto = '';
   var a=SC.about;
-  a.photo=getVal('af-aboutPhoto'); a.bio=getVal('af-aboutBio')||a.bio;
+  a.bio=getVal('af-aboutBio')||a.bio;
   a.philosophy=getVal('af-philosophy')||a.philosophy;
+  var newAboutPhoto = getVal('af-aboutPhoto');
+  if (newAboutPhoto) a.photo = newAboutPhoto;
+  else if (!a.photo) a.photo = '';
   SC.salesCoaching.heroTitle=getVal('af-salesTitle')||SC.salesCoaching.heroTitle;
   SC.salesCoaching.heroSub=getVal('af-salesSub')||SC.salesCoaching.heroSub;
   var seo=SC.seo;
@@ -1917,6 +1949,63 @@ function addFaqItem(){
   renderFaqList();renderFaq();
   setVal('faq-q-input','');setVal('faq-a-input','');
   toast('✅ FAQ added.');
+}
+
+/* ── Photo Upload Handlers ── */
+function handlePhotoUpload(input, target) {
+  var file = input.files && input.files[0];
+  if (!file) return;
+  // Warn if file is very large
+  if (file.size > 5 * 1024 * 1024) {
+    toast('⚠️ Photo is over 5MB — consider compressing it first.');
+  }
+  var reader = new FileReader();
+  reader.onload = function(e) {
+    var dataUrl = e.target.result;
+    // Store in SC config
+    if (target === 'hero') {
+      SC.home.heroPhoto = dataUrl;
+      document.getElementById('af-heroPhoto').value = '';
+      updatePhotoPreview('hero', dataUrl, file.name);
+    } else {
+      SC.about.photo = dataUrl;
+      document.getElementById('af-aboutPhoto').value = '';
+      updatePhotoPreview('about', dataUrl, file.name);
+    }
+    // Auto-save and re-render
+    saveToLocalStorage();
+    render();
+    toast('✅ Photo uploaded! Click Save & Close to apply.');
+  };
+  reader.readAsDataURL(file);
+}
+
+function previewPhotoUrl(url, target) {
+  if (!url || !url.startsWith('http')) return;
+  updatePhotoPreview(target, url, 'URL');
+}
+
+function updatePhotoPreview(target, src, label) {
+  var previewEl = document.getElementById(target + '-photo-preview');
+  var statusEl  = document.getElementById(target + '-photo-status');
+  if (previewEl) {
+    previewEl.innerHTML = '<img src="' + src + '" style="width:100%;height:100%;object-fit:cover" onerror="this.parentElement.innerHTML=\'❌\';document.getElementById(\'' + target + '-photo-status\').textContent=\'Could not load image — check the URL\';">';
+  }
+  if (statusEl) {
+    statusEl.style.color = '#4ADE80';
+    statusEl.textContent = label === 'URL' ? '✓ URL set — save to apply' : '✓ ' + label + ' ready — save to apply';
+  }
+}
+
+function populatePhotoPreviewsInAdmin() {
+  // Show current photos in admin panel previews when panel opens
+  var heroSrc = SC.home.heroPhoto;
+  var aboutSrc = SC.about.photo;
+  if (heroSrc) updatePhotoPreview('hero', heroSrc, heroSrc.startsWith('data:') ? 'Uploaded photo' : 'URL');
+  if (aboutSrc) updatePhotoPreview('about', aboutSrc, aboutSrc.startsWith('data:') ? 'Uploaded photo' : 'URL');
+  // Clear URL inputs when base64 (file upload) is in use — no point showing the huge string
+  if (heroSrc && heroSrc.startsWith('data:')) document.getElementById('af-heroPhoto').value = '';
+  if (aboutSrc && aboutSrc.startsWith('data:')) document.getElementById('af-aboutPhoto').value = '';
 }
 
 /* ── Export Config ── */
