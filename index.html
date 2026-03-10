@@ -436,6 +436,51 @@ footer{background:var(--navy);padding:4rem 0 2rem;border-top:1px solid rgba(192,
 .toast{position:fixed;bottom:6rem;left:50%;transform:translateX(-50%) translateY(20px);background:rgba(11,28,46,.95);color:#fff;font-size:.82rem;font-weight:600;padding:.65rem 1.4rem;border-radius:30px;border:1px solid rgba(192,136,58,.3);box-shadow:0 8px 24px rgba(0,0,0,.3);z-index:999998;opacity:0;transition:opacity .3s,transform .3s;pointer-events:none}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
+/* ── PRICING ── */
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.75rem;align-items:start;margin-top:3rem}
+.price-card{background:#fff;border-radius:24px;overflow:hidden;border:2px solid var(--border-light);box-shadow:0 2px 20px rgba(0,0,0,.05);transition:transform var(--dur) var(--ease),box-shadow var(--dur) var(--ease);position:relative}
+.price-card:hover{transform:translateY(-6px);box-shadow:0 20px 56px rgba(0,0,0,.11)}
+.price-card.featured{border-color:var(--gold);box-shadow:0 8px 40px rgba(192,136,58,.18)}
+.price-card-badge{position:absolute;top:1.25rem;right:1.25rem;background:var(--gold);color:#fff;font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.3rem .8rem;border-radius:20px}
+.price-card-head{padding:2.25rem 2.25rem 1.75rem;background:var(--navy)}
+.price-card.featured .price-card-head{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-light) 100%)}
+.price-card-name{font-family:var(--fd);font-size:1.5rem;font-weight:600;color:#fff;margin-bottom:.3rem}
+.price-card-desc{font-size:.82rem;color:rgba(255,255,255,.5);line-height:1.6;margin-bottom:1.5rem}
+.price-card-price{display:flex;align-items:baseline;gap:.35rem}
+.price-card-amount{font-family:var(--fd);font-size:2.8rem;font-weight:700;color:var(--gold-light);line-height:1}
+.price-card-period{font-size:.82rem;color:rgba(255,255,255,.45)}
+.price-card-body{padding:2rem 2.25rem}
+.price-card-features{list-style:none;margin-bottom:2rem}
+.price-card-features li{display:flex;align-items:flex-start;gap:.65rem;font-size:.9rem;color:var(--text-mid);padding:.5rem 0;border-bottom:1px solid rgba(0,0,0,.04)}
+.price-card-features li:last-child{border:none}
+.price-card-features li::before{content:'✓';color:var(--gold);font-weight:700;flex-shrink:0;margin-top:.05rem}
+.price-card-features li.muted{color:var(--text-muted)}
+.price-card-features li.muted::before{content:'–';color:var(--text-muted)}
+.price-note{text-align:center;font-size:.82rem;color:var(--text-muted);margin-top:2rem;font-style:italic}
+
+/* ── FAQ ── */
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2.5rem}
+.faq-item{background:#fff;border-radius:14px;border:1px solid var(--border-light);overflow:hidden;transition:box-shadow var(--dur) var(--ease)}
+.faq-item:hover{box-shadow:0 4px 24px rgba(0,0,0,.07)}
+.faq-item.open{border-color:rgba(192,136,58,.3)}
+.faq-q{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.4rem 1.75rem;cursor:pointer;user-select:none}
+.faq-q-text{font-family:var(--fd);font-size:1.12rem;font-weight:600;color:var(--navy);line-height:1.35}
+.faq-chevron{width:28px;height:28px;border-radius:50%;background:rgba(192,136,58,.1);border:1px solid rgba(192,136,58,.2);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.75rem;color:var(--gold);transition:transform var(--dur) var(--ease),background var(--dur) var(--ease)}
+.faq-item.open .faq-chevron{transform:rotate(180deg);background:var(--gold);color:#fff}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s var(--ease),padding .3s var(--ease)}
+.faq-a-inner{padding:0 1.75rem 1.4rem;font-size:.93rem;color:var(--text-mid);line-height:1.8}
+.faq-item.open .faq-a{max-height:400px}
+
+/* ── FORM STATES ── */
+.form-success{display:none;text-align:center;padding:2.5rem;background:rgba(74,222,128,.08);border:2px solid rgba(74,222,128,.25);border-radius:16px;margin-top:1rem}
+.form-success.show{display:block}
+.form-success-icon{font-size:3rem;margin-bottom:.75rem}
+.form-success h3{font-family:var(--fd);font-size:1.6rem;color:var(--navy);margin-bottom:.5rem}
+.form-success p{font-size:.93rem;color:var(--text-mid)}
+.form-error-msg{font-size:.8rem;color:#ef4444;margin-top:.5rem;display:none}
+.form-error-msg.show{display:block}
+.btn-loading{opacity:.7;cursor:not-allowed;pointer-events:none}
+
 /* ── RESPONSIVE ── */
 @media(max-width:1024px){
   .hero-grid{grid-template-columns:1fr;gap:3rem}.hero-card{max-width:360px}
@@ -447,6 +492,8 @@ footer{background:var(--navy);padding:4rem 0 2rem;border-top:1px solid rgba(192,
   .contact-grid{grid-template-columns:1fr}.book-grid{grid-template-columns:1fr}
   .consult-grid{grid-template-columns:1fr}.chat-panel{width:320px}
   .admin-form-grid{grid-template-columns:1fr}
+  .pricing-grid{grid-template-columns:1fr;max-width:420px;margin-left:auto;margin-right:auto}
+  .faq-grid{grid-template-columns:1fr}
 }
 @media(max-width:768px){
   .nav-links{display:none}.hamburger{display:flex}
@@ -485,6 +532,7 @@ footer{background:var(--navy);padding:4rem 0 2rem;border-top:1px solid rgba(192,
     <li><a onclick="go('consulting')" id="nl-consulting">Consulting</a></li>
     <li><a onclick="go('students')" id="nl-students">Students</a></li>
     <li><a onclick="go('workshops')" id="nl-workshops">Workshops</a></li>
+    <li><a onclick="go('pricing')" id="nl-pricing">Pricing</a></li>
     <li><a onclick="go('blog')" id="nl-blog">Insights</a></li>
     <li><a onclick="go('book')" class="nav-cta">Book a Call</a></li>
   </ul>
@@ -494,7 +542,9 @@ footer{background:var(--navy);padding:4rem 0 2rem;border-top:1px solid rgba(192,
   <a onclick="go('home')">Home</a><a onclick="go('about')">About</a>
   <a onclick="go('sales')">Sales Coaching</a><a onclick="go('consulting')">Business Consulting</a>
   <a onclick="go('students')">Student Programs</a><a onclick="go('workshops')">Workshops</a>
+  <a onclick="go('pricing')">Pricing & Investment</a>
   <a onclick="go('cases')">Case Studies</a><a onclick="go('blog')">Insights</a>
+  <a onclick="go('faq')">FAQ</a>
   <a onclick="go('book')">Book a Session</a><a onclick="go('contact')">Contact</a>
 </div>
 
@@ -582,7 +632,9 @@ footer{background:var(--navy);padding:4rem 0 2rem;border-top:1px solid rgba(192,
       <div class="admin-badge">Admin Panel</div>
     </div>
     <div class="admin-topbar-right">
+      <div id="admin-save-indicator" style="font-size:.75rem;color:rgba(255,255,255,.35);display:flex;align-items:center;gap:.4rem"><span id="admin-save-dot" style="width:7px;height:7px;border-radius:50%;background:#4ADE80;display:inline-block"></span><span id="admin-save-text">Loading…</span></div>
       <button class="admin-btn admin-btn-ghost" onclick="exportConfig()">📋 Export Config</button>
+      <button class="admin-btn admin-btn-danger" onclick="resetToDefaults()" title="Clear all saved changes and reset to file defaults">🔄 Reset</button>
       <button class="admin-btn admin-btn-primary" onclick="applyAllAndClose()">✅ Save & Close</button>
       <button class="admin-btn admin-btn-danger" onclick="closeAdmin()">✕ Close</button>
     </div>
@@ -598,6 +650,8 @@ footer{background:var(--navy);padding:4rem 0 2rem;border-top:1px solid rgba(192,
       <div class="admin-nav-item" onclick="adminTab('workshops')"><span class="admin-nav-icon">📅</span>Workshops</div>
       <div class="admin-nav-item" onclick="adminTab('blog')"><span class="admin-nav-icon">✍️</span>Blog / Insights</div>
       <div class="admin-nav-item" onclick="adminTab('cases')"><span class="admin-nav-icon">📊</span>Case Studies</div>
+      <div class="admin-nav-item" onclick="adminTab('pricing')"><span class="admin-nav-icon">💰</span>Pricing</div>
+      <div class="admin-nav-item" onclick="adminTab('faq')"><span class="admin-nav-icon">❓</span>FAQ</div>
       <div class="admin-nav-item" onclick="adminTab('seo')"><span class="admin-nav-icon">🔍</span>SEO Settings</div>
       <div class="admin-nav-item" onclick="adminTab('password')"><span class="admin-nav-icon">🔐</span>Change Password</div>
     </div>
@@ -625,6 +679,7 @@ footer{background:var(--navy);padding:4rem 0 2rem;border-top:1px solid rgba(192,
             <div class="admin-field"><div class="admin-label">Location</div><input class="admin-input" id="af-location" placeholder="Chennai, India"></div>
             <div class="admin-field"><div class="admin-label">LinkedIn URL</div><input class="admin-input" id="af-linkedin" placeholder="https://linkedin.com/in/yourname"></div>
             <div class="admin-field"><div class="admin-label">Calendly URL</div><input class="admin-input" id="af-calendly" placeholder="https://calendly.com/yourname/30min"></div>
+            <div class="admin-field"><div class="admin-label">Formspree Form ID <span style="color:rgba(255,255,255,.3);font-weight:400">(get free at formspree.io — paste just the ID e.g. xpwzgkab)</span></div><input class="admin-input" id="af-formspree" placeholder="xpwzgkab"></div>
           </div>
         </div>
       </div>
@@ -801,6 +856,39 @@ footer{background:var(--navy);padding:4rem 0 2rem;border-top:1px solid rgba(192,
         </div>
       </div>
 
+      <!-- PRICING -->
+      <div class="admin-section" id="as-pricing">
+        <div class="admin-section-title">Pricing & Investment</div>
+        <div class="admin-section-sub">Edit pricing page headline, notes, and the three tier cards.</div>
+        <div class="admin-card">
+          <div class="admin-card-title">Page Header</div>
+          <div class="admin-form-grid cols-1">
+            <div class="admin-field"><div class="admin-label">Headline (HTML allowed, use &lt;br&gt; for line break)</div><input class="admin-input" id="af-pricingHeadline" placeholder="Transparent Investment, Transformative Returns"></div>
+            <div class="admin-field"><div class="admin-label">Subtext</div><textarea class="admin-textarea" id="af-pricingSubtext" rows="2"></textarea></div>
+            <div class="admin-field"><div class="admin-label">Disclaimer note (bottom of page)</div><textarea class="admin-textarea" id="af-pricingNote" rows="2"></textarea></div>
+          </div>
+        </div>
+        <div class="admin-card">
+          <div class="admin-card-title">Pricing Tiers</div>
+          <div id="pricing-tiers-editor"></div>
+        </div>
+      </div>
+
+      <!-- FAQ -->
+      <div class="admin-section" id="as-faq">
+        <div class="admin-section-title">FAQ</div>
+        <div class="admin-section-sub">Add, edit, or remove frequently asked questions.</div>
+        <div class="admin-list" id="faq-list"></div>
+        <div class="admin-add-form">
+          <div class="admin-add-title">+ Add FAQ Item</div>
+          <div class="admin-form-grid cols-1">
+            <div class="admin-field"><div class="admin-label">Question</div><input class="admin-input" id="faq-q-input" placeholder="How long does a typical coaching program last?"></div>
+            <div class="admin-field"><div class="admin-label">Answer</div><textarea class="admin-textarea" id="faq-a-input" rows="3" placeholder="Your answer here..."></textarea></div>
+          </div>
+          <button class="admin-btn admin-btn-primary" style="margin-top:.75rem" onclick="addFaqItem()">Add FAQ</button>
+        </div>
+      </div>
+
       <!-- SEO -->
       <div class="admin-section" id="as-seo">
         <div class="admin-section-title">SEO Settings</div>
@@ -821,11 +909,18 @@ footer{background:var(--navy);padding:4rem 0 2rem;border-top:1px solid rgba(192,
         <div class="admin-section-title">Change Admin Password</div>
         <div class="admin-section-sub">Update the password used to access this admin panel.</div>
         <div class="admin-card">
+          <div class="admin-card-title">Update Password</div>
           <div class="admin-form-grid">
             <div class="admin-field"><div class="admin-label">New Password</div><input class="admin-input" type="password" id="af-newPw" placeholder="Enter new password"></div>
             <div class="admin-field"><div class="admin-label">Confirm Password</div><input class="admin-input" type="password" id="af-confirmPw" placeholder="Confirm new password"></div>
           </div>
           <button class="admin-btn admin-btn-primary" style="margin-top:1rem" onclick="changePassword()">Update Password</button>
+        </div>
+        <div class="admin-card" style="border-color:rgba(251,191,36,.2)">
+          <div class="admin-card-title" style="border-color:rgba(251,191,36,.15)">💾 How Saving Works</div>
+          <p style="font-size:.82rem;color:rgba(255,255,255,.55);line-height:1.75;margin-bottom:1rem"><strong style="color:rgba(255,255,255,.8)">Browser Save (automatic):</strong> Every time you click "Save & Close", your changes are saved in your browser's localStorage. They will persist across page refreshes on this browser and device. This is the primary save method.</p>
+          <p style="font-size:.82rem;color:rgba(255,255,255,.55);line-height:1.75;margin-bottom:1rem"><strong style="color:rgba(255,255,255,.8)">Export Config (permanent):</strong> Use "Export Config" to copy your full configuration as code. Paste it into the HTML file itself (replacing the <code style="color:var(--gold-light)">var SC = {</code> block) to make changes permanent — surviving even browser cache clears, new devices, or switching browsers.</p>
+          <p style="font-size:.82rem;color:rgba(255,255,255,.55);line-height:1.75"><strong style="color:#f87171">Reset:</strong> The red "Reset" button in the top bar clears all browser-saved changes and reloads from the original HTML file defaults. Use this if something goes wrong.</p>
         </div>
       </div>
 
@@ -972,7 +1067,24 @@ footer{background:var(--navy);padding:4rem 0 2rem;border-top:1px solid rgba(192,
       <div class="session-types"><div class="session-type active" onclick="selSess(this)"><div class="session-type-icon">📞</div><div><h4>Free Discovery Call</h4><p>30-minute call to understand your goals.</p></div><div class="session-badge">FREE</div></div><div class="session-type" onclick="selSess(this)"><div class="session-type-icon">🎯</div><div><h4>Corporate Sales Coaching</h4><p>Discuss a sales coaching program for your team.</p></div></div><div class="session-type" onclick="selSess(this)"><div class="session-type-icon">🚀</div><div><h4>Business Consulting</h4><p>Explore transforming your business operations.</p></div></div><div class="session-type" onclick="selSess(this)"><div class="session-type-icon">🎓</div><div><h4>Workshop / Institutional</h4><p>Inquire about student programs or workshops.</p></div></div></div>
       <div class="contact-info-list"><div class="contact-info-item"><div class="contact-icon">📧</div><div><h4>Email</h4><p id="book-email"></p></div></div><div class="contact-info-item"><div class="contact-icon">📱</div><div><h4>Phone / WhatsApp</h4><p id="book-phone"></p></div></div><div class="contact-info-item"><div class="contact-icon">📍</div><div><h4>Location</h4><p id="book-location"></p></div></div></div>
     </div>
-    <div class="form-card"><h2>Send an Enquiry</h2><p>I'll get back to you within 24 hours.</p><div class="form-row"><div class="form-group"><label>Full Name *</label><input type="text" placeholder="Your full name"></div><div class="form-group"><label>Company</label><input type="text" placeholder="Organization name"></div></div><div class="form-row"><div class="form-group"><label>Phone *</label><input type="tel" placeholder="+91 98765 43210"></div><div class="form-group"><label>Email *</label><input type="email" placeholder="you@company.com"></div></div><div class="form-group"><label>What are you looking for? *</label><select><option>Select a service...</option><option>Free Discovery Call</option><option>Sales Coaching Program</option><option>Business Consulting</option><option>Student / Youth Program</option><option>Corporate Workshop</option><option>Life Coaching</option></select></div><div class="form-group"><label>Requirements</label><textarea rows="4" placeholder="Share your goals or requirements..."></textarea></div><button class="btn btn-primary" style="width:100%;justify-content:center;padding:1rem 2rem;font-size:1rem">🚀 Submit Enquiry</button><p style="font-size:.72rem;color:var(--text-muted);text-align:center;margin-top:1rem">Your information is kept private and never shared.</p></div>
+    <div class="form-card">
+      <h2>Send an Enquiry</h2><p>I'll get back to you within 24 hours.</p>
+      <div id="book-form-wrap">
+        <div class="form-row"><div class="form-group"><label>Full Name *</label><input type="text" id="bf-name" placeholder="Your full name"></div><div class="form-group"><label>Company</label><input type="text" id="bf-company" placeholder="Organization name"></div></div>
+        <div class="form-row"><div class="form-group"><label>Phone *</label><input type="tel" id="bf-phone" placeholder="+91 98765 43210"></div><div class="form-group"><label>Email *</label><input type="email" id="bf-email" placeholder="you@company.com"></div></div>
+        <div class="form-group"><label>What are you looking for? *</label><select id="bf-service"><option value="">Select a service...</option><option>Free Discovery Call</option><option>Sales Coaching Program</option><option>Business Consulting</option><option>Student / Youth Program</option><option>Corporate Workshop</option><option>Life Coaching</option></select></div>
+        <div class="form-group"><label>Requirements</label><textarea rows="4" id="bf-message" placeholder="Share your goals or requirements..."></textarea></div>
+        <div class="form-error-msg" id="bf-error">Please fill in all required fields (Name, Phone, Email, Service).</div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center;padding:1rem 2rem;font-size:1rem" id="bf-btn" onclick="submitBookForm()">🚀 Submit Enquiry</button>
+        <p style="font-size:.72rem;color:var(--text-muted);text-align:center;margin-top:1rem">Your information is kept private and never shared.</p>
+      </div>
+      <div class="form-success" id="book-success">
+        <div class="form-success-icon">🎉</div>
+        <h3>Enquiry Received!</h3>
+        <p>Thank you! I'll review your enquiry and get back to you within 24 hours. Check your email for a confirmation.</p>
+        <div style="margin-top:1.25rem"><button class="btn btn-primary" onclick="openCalendly()">📅 Book a call in the meantime</button></div>
+      </div>
+    </div>
   </div></div></section>
   <footer><div class="container"><div class="footer-bottom" style="border:none;padding:1.5rem 0 .5rem"><div class="footer-copy" id="footer-copy-book"></div><a class="footer-copy" style="cursor:pointer" onclick="go('home')">← Back to Home</a></div></div></footer>
 </div>
@@ -981,9 +1093,65 @@ footer{background:var(--navy);padding:4rem 0 2rem;border-top:1px solid rgba(192,
   <div class="page-hero"><div class="container"><div class="tag">Get in Touch</div><h1>Let's Start a Conversation</h1><p>Whether you have a question, want to discuss a program, or want to connect — I'd love to hear from you.</p></div></div>
   <section class="section"><div class="container"><div class="contact-grid">
     <div><div class="tag">Contact Information</div><h2 class="section-title" style="font-size:1.875rem">Reach Out Anytime</h2><div class="rule"></div><p class="section-body">Based in <span id="contact-location-text"></span>, working with clients across India.</p><div class="contact-info-list"><div class="contact-info-item"><div class="contact-icon">📧</div><div><h4>Email</h4><p id="contact-email"></p></div></div><div class="contact-info-item"><div class="contact-icon">📱</div><div><h4>Phone / WhatsApp</h4><p id="contact-phone"></p></div></div><div class="contact-info-item"><div class="contact-icon">📍</div><div><h4>Location</h4><p id="contact-location"></p></div></div><div class="contact-info-item"><div class="contact-icon">⏰</div><div><h4>Response Time</h4><p>Within 24 hours</p></div></div></div><div class="social-links"><div class="social-link" onclick="window.open(SC.general.linkedin,'_blank')">in</div><div class="social-link" onclick="openWhatsApp()">WA</div><div class="social-link">YT</div></div></div>
-    <div class="form-card"><h2>Send a Message</h2><p>I'll reply within 24 hours.</p><div class="form-row"><div class="form-group"><label>Full Name *</label><input type="text" placeholder="Your name"></div><div class="form-group"><label>Email *</label><input type="email" placeholder="you@email.com"></div></div><div class="form-group"><label>Subject</label><input type="text" placeholder="How can I help you?"></div><div class="form-group"><label>Message *</label><textarea rows="5" placeholder="Tell me what's on your mind..."></textarea></div><button class="btn btn-primary" style="width:100%;justify-content:center">Send Message →</button></div>
+    <div class="form-card">
+      <h2>Send a Message</h2><p>I'll reply within 24 hours.</p>
+      <div id="contact-form-wrap">
+        <div class="form-row"><div class="form-group"><label>Full Name *</label><input type="text" id="cf-name" placeholder="Your name"></div><div class="form-group"><label>Email *</label><input type="email" id="cf-email" placeholder="you@email.com"></div></div>
+        <div class="form-group"><label>Subject</label><input type="text" id="cf-subject" placeholder="How can I help you?"></div>
+        <div class="form-group"><label>Message *</label><textarea rows="5" id="cf-message" placeholder="Tell me what's on your mind..."></textarea></div>
+        <div class="form-error-msg" id="cf-error">Please fill in all required fields.</div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center" id="cf-btn" onclick="submitContactForm()">Send Message →</button>
+      </div>
+      <div class="form-success" id="contact-success">
+        <div class="form-success-icon">✅</div>
+        <h3>Message Received!</h3>
+        <p>Thank you for reaching out. I'll reply within 24 hours.</p>
+      </div>
+    </div>
   </div></div></section>
   <footer><div class="container"><div class="footer-bottom" style="border:none;padding:1.5rem 0 .5rem"><div class="footer-copy" id="footer-copy-contact"></div><a class="footer-copy" style="cursor:pointer" onclick="go('home')">← Back to Home</a></div></div></footer>
+</div>
+
+<!-- ════ PRICING PAGE ════ -->
+<div class="page" id="page-pricing">
+  <div class="page-hero"><div class="container"><div class="tag">Investment & Pricing</div><h1 id="pricing-hero-h">Transparent Investment,<br>Transformative Returns</h1><p id="pricing-hero-p"></p></div></div>
+  <section class="section">
+    <div class="container">
+      <div class="pricing-grid" id="pricing-grid"></div>
+      <p class="price-note" id="pricing-note"></p>
+    </div>
+  </section>
+  <section class="section-sm" style="background:var(--cream-dark)">
+    <div class="container-sm" style="text-align:center">
+      <div class="tag">Still Have Questions?</div>
+      <h2 class="section-title">Every engagement starts with a free call</h2>
+      <div class="rule center"></div>
+      <p class="section-body center" style="margin-bottom:2rem">I don't believe in one-size-fits-all pricing. Book a free 30-minute discovery call and I'll give you a clear, honest proposal based on your specific needs.</p>
+      <button class="btn btn-primary" onclick="openCalendly()">📞 Book Your Free Discovery Call</button>
+    </div>
+  </section>
+  <div class="cta-banner"><div class="container"><h2>Not sure which program is right?</h2><p>Let's figure it out together — no obligation, no pressure.</p><button class="btn btn-white" onclick="openCalendly()">📅 Book a Free Call</button></div></div>
+  <footer><div class="container"><div class="footer-bottom" style="border:none;padding:1.5rem 0 .5rem"><div class="footer-copy" id="footer-copy-pricing"></div><a class="footer-copy" style="cursor:pointer" onclick="go('home')">← Back to Home</a></div></div></footer>
+</div>
+
+<!-- ════ FAQ PAGE ════ -->
+<div class="page" id="page-faq">
+  <div class="page-hero"><div class="container"><div class="tag">Frequently Asked Questions</div><h1>Everything You Want to Know</h1><p>Honest answers to the most common questions about my programs, process, and how we can work together.</p></div></div>
+  <section class="section">
+    <div class="container-sm">
+      <div class="faq-grid" id="faq-grid"></div>
+      <div style="text-align:center;margin-top:3.5rem;padding:3rem;background:#fff;border-radius:20px;border:1px solid var(--border-light)">
+        <div style="font-size:2.5rem;margin-bottom:1rem">💬</div>
+        <h3 style="font-family:var(--fd);font-size:1.6rem;color:var(--navy);margin-bottom:.5rem">Still have a question?</h3>
+        <p style="font-size:.93rem;color:var(--text-mid);margin-bottom:1.5rem">I'm happy to answer anything on a quick call or over WhatsApp.</p>
+        <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+          <button class="btn btn-primary" onclick="openCalendly()">📞 Book a Free Call</button>
+          <button class="btn btn-outline" onclick="openWhatsApp()">💬 WhatsApp Me</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer><div class="container"><div class="footer-bottom" style="border:none;padding:1.5rem 0 .5rem"><div class="footer-copy" id="footer-copy-faq"></div><a class="footer-copy" style="cursor:pointer" onclick="go('home')">← Back to Home</a></div></div></footer>
 </div>
 
 <!-- ════════════════════════
@@ -1005,7 +1173,8 @@ var SC = {
     whatsapp: "919876543210",
     location: "Chennai, India",
     linkedin: "https://linkedin.com/in/yourname",
-    calendly: "https://calendly.com/yourname/30min"
+    calendly: "https://calendly.com/yourname/30min",
+    formspreeId: "YOUR_FORMSPREE_ID"
   },
   seo: {
     title: "Peak Performance Coach & Business Transformation Advisor | Your Name",
@@ -1094,6 +1263,56 @@ var SC = {
     { industry:"Sales Coaching · Manufacturing", title:"Transforming a National Sales Team's Performance", challenge:"Sales team of 20+ professionals struggling with inconsistent results and low conversion rates.", approach:"12-week Peak Sales Performance program with weekly coaching and real scenario role-plays.", metricNum:"23%", metricDesc:"Increase in sales productivity over 12 weeks" },
     { industry:"Business Consulting · Solar/Energy", title:"Scaling a Solar Company from ₹5 Cr to ₹12 Cr", challenge:"Growing solar company with manual processes, no CRM, and no structured sales pipeline.", approach:"Implemented Zoho One CRM, automated proposals, built professional sales process and hired key leadership.", metricNum:"2.4×", metricDesc:"Revenue growth in 18 months post-transformation" },
     { industry:"Student Program · Education", title:"Leadership Program at City Engineering College", challenge:"Final-year students struggling with confidence and readiness for corporate placement interviews.", approach:"1-day intensive program covering confidence building, communication skills, and goal setting.", metricNum:"85%", metricDesc:"Students reported improved confidence & clarity" }
+  ],
+  pricing: {
+    headline: "Transparent Investment,<br>Transformative Returns",
+    subtext: "Every engagement is customised to your goals. Below are indicative investment ranges. Final pricing is discussed on your free discovery call.",
+    note: "All programs include a free 30-minute discovery call. Corporate and group rates available. Payment plans offered on all programs.",
+    tiers: [
+      {
+        name: "Discovery & Clarity",
+        badge: "",
+        price: "Free",
+        period: "",
+        desc: "A no-obligation conversation to understand your goals and explore if we're the right fit.",
+        features: ["30-minute strategy call", "Goal clarity exercise", "Program recommendation", "No commitment required"],
+        muted: [],
+        cta: "Book Free Call",
+        featured: false
+      },
+      {
+        name: "Peak Sales Program",
+        badge: "Most Popular",
+        price: "Custom",
+        period: "per team",
+        desc: "The complete 12-week corporate sales transformation program for teams of 5 or more.",
+        features: ["12-week structured program", "Weekly 2-hour live sessions", "1:1 coaching sessions", "All 6 modules included", "Accountability system", "Post-program support"],
+        muted: [],
+        cta: "Request Proposal",
+        featured: true
+      },
+      {
+        name: "Business Consulting",
+        badge: "",
+        price: "Custom",
+        period: "per engagement",
+        desc: "3 to 6 month transformation engagement for SME owners ready to scale.",
+        features: ["Full business diagnostic", "Strategic growth blueprint", "CRM & tech implementation", "Leadership advisory", "Monthly review sessions"],
+        muted: [],
+        cta: "Schedule Consultation",
+        featured: false
+      }
+    ]
+  },
+  faqs: [
+    { q: "Who are your programs designed for?", a: "My programs are designed for three audiences: corporate sales teams and managers in India, SME owners and entrepreneurs looking to scale their business, and students or young professionals building their leadership foundation." },
+    { q: "How long does a typical coaching engagement last?", a: "The Peak Sales Performance program runs for 12 weeks. Business consulting engagements typically run 3 to 6 months. Student workshops can be 1-day intensives or ongoing semester programs. Everything is tailored to your timeline." },
+    { q: "Do you work with individuals or only with teams?", a: "Both. I work with individual professionals through 1:1 life and career coaching, and with corporate teams through group sales coaching programs. Both formats are available." },
+    { q: "What is your coaching methodology?", a: "All my programs are built on the 4A Framework: Assess (diagnose where you are), Align (calibrate skills and mindset to your goals), Act (structured practice and accountability), and Achieve (measurable results). It's a system, not a series of conversations." },
+    { q: "Can you deliver programs outside Chennai?", a: "Yes. I work with clients across India — in-person in Chennai and virtually for teams and individuals nationwide. I have delivered programs in manufacturing, energy, and tech sectors across multiple cities." },
+    { q: "How do I know if this will work for my team?", a: "The best way is a free 30-minute discovery call. I'll ask about your team's current challenges, goals, and what success looks like for you — and give you an honest assessment of whether and how I can help." },
+    { q: "What results can I expect?", a: "Sales coaching clients typically see 15–25% improvement in productivity within 12 weeks. Business consulting clients have achieved 2–3× revenue growth over 12–18 months. Student programs report 80–90% improvement in confidence scores." },
+    { q: "What is your pricing?", a: "Pricing is customised based on team size, program length, and engagement type. A free discovery call is the first step — I'll give you a clear proposal after understanding your needs. There are no hidden fees." }
   ]
 };
 
@@ -1253,10 +1472,10 @@ function renderBlog() {
 
 function renderFooter() {
   var g = SC.general;
-  var fc = '<div><div class="footer-brand">'+esc(g.name)+'</div><p class="footer-tagline">'+esc(g.footerTagline)+'</p></div><div><div class="footer-heading">Services</div><ul class="footer-links"><li><a onclick="go(\'sales\')">Sales Coaching</a></li><li><a onclick="go(\'consulting\')">Business Consulting</a></li><li><a onclick="go(\'students\')">Student Programs</a></li><li><a onclick="go(\'workshops\')">Workshops</a></li></ul></div><div><div class="footer-heading">Company</div><ul class="footer-links"><li><a onclick="go(\'about\')">About</a></li><li><a onclick="go(\'cases\')">Case Studies</a></li><li><a onclick="go(\'blog\')">Insights Blog</a></li><li><a onclick="go(\'contact\')">Contact</a></li></ul></div><div><div class="footer-heading">Connect</div><ul class="footer-links"><li><a>📧 '+esc(g.email)+'</a></li><li><a>📱 '+esc(g.phone)+'</a></li><li><a>📍 '+esc(g.location)+'</a></li></ul></div>';
+  var fc = '<div><div class="footer-brand">'+esc(g.name)+'</div><p class="footer-tagline">'+esc(g.footerTagline)+'</p></div><div><div class="footer-heading">Services</div><ul class="footer-links"><li><a onclick="go(\'sales\')">Sales Coaching</a></li><li><a onclick="go(\'consulting\')">Business Consulting</a></li><li><a onclick="go(\'students\')">Student Programs</a></li><li><a onclick="go(\'workshops\')">Workshops</a></li></ul></div><div><div class="footer-heading">Company</div><ul class="footer-links"><li><a onclick="go(\'about\')">About</a></li><li><a onclick="go(\'cases\')">Case Studies</a></li><li><a onclick="go(\'blog\')">Insights Blog</a></li><li><a onclick="go(\'contact\')">Contact</a></li><li><a onclick="go(\'pricing\')">Pricing</a></li><li><a onclick="go(\'faq\')">FAQ</a></li></ul></div><div><div class="footer-heading">Connect</div><ul class="footer-links"><li><a>📧 '+esc(g.email)+'</a></li><li><a>📱 '+esc(g.phone)+'</a></li><li><a>📍 '+esc(g.location)+'</a></li></ul></div>';
   document.getElementById('footer-grid').innerHTML = fc;
   var copy = '© 2025 ' + g.name + '. All rights reserved.';
-  ['footer-copy','footer-copy-about','footer-copy-sales','footer-copy-consulting','footer-copy-students','footer-copy-workshops','footer-copy-cases','footer-copy-blog','footer-copy-book','footer-copy-contact'].forEach(function(id){
+  ['footer-copy','footer-copy-about','footer-copy-sales','footer-copy-consulting','footer-copy-students','footer-copy-workshops','footer-copy-cases','footer-copy-blog','footer-copy-book','footer-copy-contact','footer-copy-pricing','footer-copy-faq'].forEach(function(id){
     var el = document.getElementById(id);
     if(el) el.textContent = copy;
   });
@@ -1277,7 +1496,12 @@ function go(page) {
   var nl = document.getElementById('nl-'+page);
   if(nl) nl.classList.add('active');
   document.getElementById('mobileMenu').classList.remove('open');
-  setTimeout(function(){observeCounters();observeCards();},200);
+  setTimeout(function(){
+    renderPricing();
+    renderFaq();
+    observeCounters();
+    observeCards();
+  },200);
 }
 function toggleMenu(){ document.getElementById('mobileMenu').classList.toggle('open'); }
 function selSess(el){ document.querySelectorAll('.session-type').forEach(function(s){s.classList.remove('active')});el.classList.add('active'); }
@@ -1363,7 +1587,22 @@ function observeCards(){
    ADMIN PANEL
 ══════════════════════════════════════════ */
 var adminUnlocked=false;
-function openAdmin(){ document.getElementById('adminOverlay').classList.add('open');document.body.style.overflow='hidden'; }
+function openAdmin(){
+  document.getElementById('adminOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+  // Show save status
+  var hasSaved = false;
+  try { hasSaved = !!localStorage.getItem(LS_KEY); } catch(e){}
+  var dot = document.getElementById('admin-save-dot');
+  var txt = document.getElementById('admin-save-text');
+  if (hasSaved) {
+    dot.style.background = '#4ADE80';
+    txt.textContent = 'Changes saved in browser';
+  } else {
+    dot.style.background = '#FBBF24';
+    txt.textContent = 'No saved changes yet';
+  }
+}
 function closeAdmin(){ document.getElementById('adminOverlay').classList.remove('open');document.body.style.overflow='';document.getElementById('adminPwInput').value='';document.getElementById('adminLockError').style.display='none';adminUnlocked=false;document.getElementById('adminLock').style.display='flex'; }
 function checkAdminPw(){
   var pw=document.getElementById('adminPwInput').value;
@@ -1386,7 +1625,7 @@ function populateAdminForms(){
   // General
   setVal('af-name',g.name);setVal('af-tagline',g.tagline);setVal('af-footerTagline',g.footerTagline);
   setVal('af-email',g.email);setVal('af-phone',g.phone);setVal('af-whatsapp',g.whatsapp);
-  setVal('af-location',g.location);setVal('af-linkedin',g.linkedin);setVal('af-calendly',g.calendly);
+  setVal('af-location',g.location);setVal('af-linkedin',g.linkedin);setVal('af-calendly',g.calendly);setVal('af-formspree',g.formspreeId||'');
   // Home
   setVal('af-heroPill',h.heroPill);setVal('af-heroTitle',h.heroTitle);setVal('af-heroItalic',h.heroItalic);
   setVal('af-heroSub',h.heroSub);setVal('af-heroPhoto',h.heroPhoto||'');
@@ -1405,6 +1644,15 @@ function populateAdminForms(){
   renderBlogList();
   // Cases
   renderCasesList();
+  // Pricing
+  if (SC.pricing) {
+    setVal('af-pricingHeadline', SC.pricing.headline||'');
+    setVal('af-pricingSubtext', SC.pricing.subtext||'');
+    setVal('af-pricingNote', SC.pricing.note||'');
+    renderPricingTiersEditor();
+  }
+  // FAQ
+  renderFaqList();
   // SEO
   setVal('af-seoTitle',SC.seo.title);setVal('af-seoDesc',SC.seo.description);
   setVal('af-seoKeys',SC.seo.keywords);setVal('af-ogImage',SC.seo.ogImage);
@@ -1420,6 +1668,13 @@ function applyAllAndClose(){
   g.email=getVal('af-email')||g.email; g.phone=getVal('af-phone')||g.phone;
   g.whatsapp=getVal('af-whatsapp')||g.whatsapp; g.location=getVal('af-location')||g.location;
   g.linkedin=getVal('af-linkedin')||g.linkedin; g.calendly=getVal('af-calendly')||g.calendly;
+  if(getVal('af-formspree')) g.formspreeId=getVal('af-formspree');
+  // Pricing
+  if(SC.pricing){
+    SC.pricing.headline=getVal('af-pricingHeadline')||SC.pricing.headline;
+    SC.pricing.subtext=getVal('af-pricingSubtext')||SC.pricing.subtext;
+    SC.pricing.note=getVal('af-pricingNote')||SC.pricing.note;
+  }
   var h=SC.home;
   h.heroPill=getVal('af-heroPill')||h.heroPill; h.heroTitle=getVal('af-heroTitle')||h.heroTitle;
   h.heroItalic=getVal('af-heroItalic')||h.heroItalic; h.heroSub=getVal('af-heroSub')||h.heroSub;
@@ -1432,16 +1687,66 @@ function applyAllAndClose(){
   var seo=SC.seo;
   seo.title=getVal('af-seoTitle')||seo.title; seo.description=getVal('af-seoDesc')||seo.description;
   seo.keywords=getVal('af-seoKeys')||seo.keywords; seo.ogImage=getVal('af-ogImage')||seo.ogImage;
+  saveToLocalStorage();
   render();
+  renderPricing();
+  renderFaq();
   closeAdmin();
-  toast('✅ Changes saved successfully!');
+  toast('✅ Changes saved — will persist on refresh!');
 }
 
 function changePassword(){
   var np=getVal('af-newPw'),cp=getVal('af-confirmPw');
   if(!np){toast('⚠️ Please enter a new password.');return;}
   if(np!==cp){toast('⚠️ Passwords do not match.');return;}
-  SC.adminPassword=np;toast('🔐 Password updated! Export config to save permanently.');
+  SC.adminPassword=np;
+  saveToLocalStorage();
+  toast('🔐 Password updated and saved!');
+}
+
+/* ── localStorage persistence ── */
+var LS_KEY = 'siteConfig_v1';
+
+function saveToLocalStorage(){
+  try {
+    localStorage.setItem(LS_KEY, JSON.stringify(SC));
+    // Update indicator if admin is open
+    var dot = document.getElementById('admin-save-dot');
+    var txt = document.getElementById('admin-save-text');
+    if (dot && txt) { dot.style.background = '#4ADE80'; txt.textContent = 'Saved in browser ✓'; }
+    console.log('[Site] Config saved to localStorage.');
+  } catch(e) {
+    console.warn('[Site] Could not save to localStorage:', e);
+    var txt = document.getElementById('admin-save-text');
+    if (txt) txt.textContent = 'Save failed — use Export Config';
+  }
+}
+
+function loadFromLocalStorage(){
+  try {
+    var saved = localStorage.getItem(LS_KEY);
+    if (!saved) return false;
+    var parsed = JSON.parse(saved);
+    // Deep merge: saved values override defaults for all top-level keys
+    Object.keys(parsed).forEach(function(key){
+      if (typeof parsed[key] === 'object' && parsed[key] !== null && !Array.isArray(parsed[key]) && typeof SC[key] === 'object' && SC[key] !== null) {
+        SC[key] = Object.assign({}, SC[key], parsed[key]);
+      } else {
+        SC[key] = parsed[key];
+      }
+    });
+    console.log('[Site] Config loaded from localStorage.');
+    return true;
+  } catch(e) {
+    console.warn('[Site] Could not load from localStorage:', e);
+    return false;
+  }
+}
+
+function resetToDefaults(){
+  if (!confirm('This will clear all your saved admin changes and reset to defaults. Are you sure?')) return;
+  try { localStorage.removeItem(LS_KEY); } catch(e){}
+  location.reload();
 }
 
 /* ── Hero Stats Editor ── */
@@ -1575,6 +1880,45 @@ function addCaseStudy(){
   toast('✅ Case study added.');
 }
 
+/* ── Pricing Tiers Editor ── */
+function renderPricingTiersEditor(){
+  var el=document.getElementById('pricing-tiers-editor');
+  if(!el||!SC.pricing)return;
+  el.innerHTML=(SC.pricing.tiers||[]).map(function(t,i){
+    return '<div style="padding:1rem 0;border-bottom:1px solid rgba(255,255,255,.07);margin-bottom:.5rem">'+
+      '<div class="admin-label" style="margin-bottom:.5rem;color:var(--gold-light)">Tier '+(i+1)+': '+esc(t.name)+'</div>'+
+      '<div class="admin-form-grid">'+
+        '<div class="admin-field"><div class="admin-label">Name</div><input class="admin-input" value="'+esc(t.name)+'" oninput="SC.pricing.tiers['+i+'].name=this.value"></div>'+
+        '<div class="admin-field"><div class="admin-label">Badge (e.g. Most Popular)</div><input class="admin-input" value="'+esc(t.badge||'')+'" oninput="SC.pricing.tiers['+i+'].badge=this.value"></div>'+
+        '<div class="admin-field"><div class="admin-label">Price</div><input class="admin-input" value="'+esc(t.price)+'" oninput="SC.pricing.tiers['+i+'].price=this.value"></div>'+
+        '<div class="admin-field"><div class="admin-label">Period (e.g. per team)</div><input class="admin-input" value="'+esc(t.period||'')+'" oninput="SC.pricing.tiers['+i+'].period=this.value"></div>'+
+        '<div class="admin-field full"><div class="admin-label">Description</div><textarea class="admin-textarea" rows="2" oninput="SC.pricing.tiers['+i+'].desc=this.value">'+esc(t.desc)+'</textarea></div>'+
+        '<div class="admin-field full"><div class="admin-label">Features (one per line)</div><textarea class="admin-textarea" rows="4" oninput="SC.pricing.tiers['+i+'].features=this.value.split(\'\\n\').filter(Boolean)">'+esc((t.features||[]).join('\n'))+'</textarea></div>'+
+        '<div class="admin-field"><div class="admin-label">CTA Button Text</div><input class="admin-input" value="'+esc(t.cta||'Get Started')+'" oninput="SC.pricing.tiers['+i+'].cta=this.value"></div>'+
+        '<div class="admin-field"><div class="admin-label">Featured tier?</div><select class="admin-select" onchange="SC.pricing.tiers['+i+'].featured=this.value===\'yes\'"><option value="no"'+(t.featured?'':' selected')+'>No</option><option value="yes"'+(t.featured?' selected':'')+'>Yes (highlighted)</option></select></div>'+
+      '</div>'+
+    '</div>';
+  }).join('');
+}
+
+/* ── FAQ Admin ── */
+function renderFaqList(){
+  var el=document.getElementById('faq-list');
+  if(!el)return;
+  el.innerHTML=(SC.faqs||[]).map(function(f,i){
+    return '<div class="admin-list-item"><div class="admin-list-item-body"><div class="admin-list-item-title">'+esc(f.q)+'</div><div class="admin-list-item-sub">'+esc(f.a.substring(0,80))+'...</div></div><div class="admin-list-item-actions"><button class="admin-icon-btn del" onclick="SC.faqs.splice('+i+',1);renderFaqList();renderFaq()">🗑</button></div></div>';
+  }).join('');
+}
+function addFaqItem(){
+  var q=getVal('faq-q-input'),a=getVal('faq-a-input');
+  if(!q||!a)return toast('⚠️ Please enter both question and answer.');
+  if(!SC.faqs)SC.faqs=[];
+  SC.faqs.push({q:q,a:a});
+  renderFaqList();renderFaq();
+  setVal('faq-q-input','');setVal('faq-a-input','');
+  toast('✅ FAQ added.');
+}
+
 /* ── Export Config ── */
 function exportConfig(){
   var json = 'var SC = '+JSON.stringify(SC, null, 2)+';';
@@ -1592,8 +1936,181 @@ document.addEventListener('keydown',function(e){
   if(e.ctrlKey&&e.shiftKey&&e.key==='A'){e.preventDefault();openAdmin();}
 });
 
+/* ══════════════════════════════════════════
+   RENDER PRICING
+══════════════════════════════════════════ */
+function renderPricing() {
+  var p = SC.pricing;
+  if (!p) return;
+  document.getElementById('pricing-hero-h').innerHTML = p.headline || 'Pricing & Investment';
+  document.getElementById('pricing-hero-p').textContent = p.subtext || '';
+  var note = document.getElementById('pricing-note');
+  if (note) note.textContent = p.note || '';
+
+  var grid = document.getElementById('pricing-grid');
+  if (!grid) return;
+  grid.innerHTML = (p.tiers || []).map(function(t) {
+    var features = (t.features || []).map(function(f) {
+      return '<li>' + esc(f) + '</li>';
+    }).join('');
+    var muted = (t.muted || []).map(function(f) {
+      return '<li class="muted">' + esc(f) + '</li>';
+    }).join('');
+    var badge = t.badge ? '<div class="price-card-badge">' + esc(t.badge) + '</div>' : '';
+    var featured = t.featured ? ' featured' : '';
+    return '<div class="price-card' + featured + '">' +
+      badge +
+      '<div class="price-card-head">' +
+        '<div class="price-card-name">' + esc(t.name) + '</div>' +
+        '<div class="price-card-desc">' + esc(t.desc) + '</div>' +
+        '<div class="price-card-price">' +
+          '<div class="price-card-amount">' + esc(t.price) + '</div>' +
+          (t.period ? '<div class="price-card-period">/ ' + esc(t.period) + '</div>' : '') +
+        '</div>' +
+      '</div>' +
+      '<div class="price-card-body">' +
+        '<ul class="price-card-features">' + features + muted + '</ul>' +
+        '<button class="btn btn-primary" style="width:100%;justify-content:center" onclick="openCalendly()">' + esc(t.cta || 'Get Started') + '</button>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+}
+
+/* ══════════════════════════════════════════
+   RENDER FAQ
+══════════════════════════════════════════ */
+function renderFaq() {
+  var grid = document.getElementById('faq-grid');
+  if (!grid || !SC.faqs) return;
+  grid.innerHTML = SC.faqs.map(function(f, i) {
+    return '<div class="faq-item" id="faq-' + i + '">' +
+      '<div class="faq-q" onclick="toggleFaq(' + i + ')">' +
+        '<div class="faq-q-text">' + esc(f.q) + '</div>' +
+        '<div class="faq-chevron">▾</div>' +
+      '</div>' +
+      '<div class="faq-a"><div class="faq-a-inner">' + esc(f.a) + '</div></div>' +
+    '</div>';
+  }).join('');
+}
+
+function toggleFaq(i) {
+  var item = document.getElementById('faq-' + i);
+  if (!item) return;
+  var isOpen = item.classList.contains('open');
+  // Close all
+  document.querySelectorAll('.faq-item').forEach(function(el) { el.classList.remove('open'); });
+  // Open this one if it wasn't open
+  if (!isOpen) item.classList.add('open');
+}
+
+/* ══════════════════════════════════════════
+   FORM SUBMISSIONS (Formspree)
+══════════════════════════════════════════ */
+async function submitBookForm() {
+  var name    = document.getElementById('bf-name').value.trim();
+  var phone   = document.getElementById('bf-phone').value.trim();
+  var email   = document.getElementById('bf-email').value.trim();
+  var service = document.getElementById('bf-service').value;
+  var company = document.getElementById('bf-company').value.trim();
+  var message = document.getElementById('bf-message').value.trim();
+  var errEl   = document.getElementById('bf-error');
+  var btn     = document.getElementById('bf-btn');
+
+  errEl.classList.remove('show');
+  if (!name || !phone || !email || !service) {
+    errEl.classList.add('show');
+    return;
+  }
+
+  btn.classList.add('btn-loading');
+  btn.textContent = 'Sending…';
+
+  var formId = SC.general.formspreeId || '';
+  var success = false;
+
+  if (formId && formId !== 'YOUR_FORMSPREE_ID') {
+    try {
+      var res = await fetch('https://formspree.io/f/' + formId, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ name: name, phone: phone, email: email, service: service, company: company, message: message, _subject: 'New Enquiry from ' + name })
+      });
+      success = res.ok;
+    } catch(e) { success = false; }
+  } else {
+    // Fallback: open mailto
+    var body = encodeURIComponent('Name: ' + name + '\nPhone: ' + phone + '\nEmail: ' + email + '\nService: ' + service + '\nCompany: ' + company + '\n\nMessage:\n' + message);
+    window.open('mailto:' + SC.general.email + '?subject=New Enquiry from ' + encodeURIComponent(name) + '&body=' + body);
+    success = true;
+  }
+
+  btn.classList.remove('btn-loading');
+  btn.textContent = '🚀 Submit Enquiry';
+
+  if (success) {
+    document.getElementById('book-form-wrap').style.display = 'none';
+    document.getElementById('book-success').classList.add('show');
+    toast('✅ Enquiry sent successfully!');
+  } else {
+    errEl.textContent = 'Something went wrong. Please email us directly at ' + SC.general.email;
+    errEl.classList.add('show');
+  }
+}
+
+async function submitContactForm() {
+  var name    = document.getElementById('cf-name').value.trim();
+  var email   = document.getElementById('cf-email').value.trim();
+  var subject = document.getElementById('cf-subject').value.trim();
+  var message = document.getElementById('cf-message').value.trim();
+  var errEl   = document.getElementById('cf-error');
+  var btn     = document.getElementById('cf-btn');
+
+  errEl.classList.remove('show');
+  if (!name || !email || !message) {
+    errEl.textContent = 'Please fill in your name, email, and message.';
+    errEl.classList.add('show');
+    return;
+  }
+
+  btn.classList.add('btn-loading');
+  btn.textContent = 'Sending…';
+
+  var formId = SC.general.formspreeId || '';
+  var success = false;
+
+  if (formId && formId !== 'YOUR_FORMSPREE_ID') {
+    try {
+      var res = await fetch('https://formspree.io/f/' + formId, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ name: name, email: email, subject: subject || 'Website Contact', message: message, _subject: 'Message from ' + name })
+      });
+      success = res.ok;
+    } catch(e) { success = false; }
+  } else {
+    var body = encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\nSubject: ' + subject + '\n\n' + message);
+    window.open('mailto:' + SC.general.email + '?subject=' + encodeURIComponent(subject || 'Message from ' + name) + '&body=' + body);
+    success = true;
+  }
+
+  btn.classList.remove('btn-loading');
+  btn.textContent = 'Send Message →';
+
+  if (success) {
+    document.getElementById('contact-form-wrap').style.display = 'none';
+    document.getElementById('contact-success').classList.add('show');
+    toast('✅ Message sent!');
+  } else {
+    errEl.textContent = 'Something went wrong. Please email us directly at ' + SC.general.email;
+    errEl.classList.add('show');
+  }
+}
+
 /* ════ INIT ════ */
+loadFromLocalStorage(); // Restore saved config before rendering
 render();
+renderPricing();
+renderFaq();
 observeCounters();
 observeCards();
 </script>
